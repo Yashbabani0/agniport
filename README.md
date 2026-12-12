@@ -2,6 +2,19 @@
 
 This Turborepo starter is maintained by the Turborepo core team.
 
+## Local app ports
+
+Run `bun run dev` from the repository root to start the apps with development scripts.
+
+- Dashboard: http://localhost:3000
+- Web: http://localhost:3001
+- Server API: `dev` and `start` run `src/index.ts` with `PORT=3002`; add the listener code there.
+- Worker: no HTTP port needed; the current placeholder does not listen for requests.
+
+Dashboard and web use the same fixed ports for `dev` and production `start`.
+If a port is already in use, the app exits with an error instead of switching ports.
+Stop the existing process on that port before restarting the app.
+
 ## Using this example
 
 Run the following command:

@@ -1,28 +1,39 @@
 {
   "name": "web",
-  "version": "0.1.0",
-  "type": "module",
+  "version": "0.0.76",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3000",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint --max-warnings 0",
-    "check-types": "next typegen && tsc --noEmit"
+    "dev": "next dev --port 3001",
+    "start": "next start --port 3001",
+    "types:check": "next typegen && tsc --noEmit",
+    "lint": "eslint"
   },
   "dependencies": {
-    "@repo/ui": "*",
-    "next": "16.3.8",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "class-variance-authority": "0.7.1",
+    "cn": "^0.5.2",
+    "database": "workspace:*",
+    "fumadocs-core": "16.20.2",
+    "fumadocs-mdx": "16.1.0",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@16.20.2",
+    "lucide-react": "^1.87.0",
+    "motion": "12.43.0",
+    "next": "16.5.0",
+    "next-themes": "0.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@repo/eslint-config": "*",
-    "@repo/typescript-config": "*",
-    "@types/node": "26.4.1",
-    "@types/react": "19.2.18",
-    "@types/react-dom": "19.2.5",
-    "eslint": "10.9.1",
-    "typescript": "7.0.2"
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "6.0.2",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "16.5.0"
   }
 }
