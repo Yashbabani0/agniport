@@ -3,9 +3,17 @@
   "module": "src/index.ts",
   "type": "module",
   "private": true,
+  "version": "0.0.2",
   "scripts": {
     "dev": "bun run --watch src/index.ts",
-    "start": "bun run src/index.ts"
+    "start": "bun src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "ses:check": "bun src/scripts/check-ses.ts",
+    "ses:tenant:check": "bun src/scripts/check-ses-tenant.ts",
+    "ses:config:check": "bun src/scripts/check-ses-configuration-set.ts",
+    "ses:setup": "bun src/scripts/setup-ses.ts",
+    "db:check": "bun src/scripts/check-db.ts"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",

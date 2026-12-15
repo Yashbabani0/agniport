@@ -16,13 +16,34 @@ const loggerOptions: LoggerOptions = {
       "req.headers.cookie",
       'req.headers["x-api-key"]',
       'res.headers["set-cookie"]',
+
       "password",
       "apiKey",
       "privateKey",
       "secret",
       "accessToken",
       "refreshToken",
-      "awsSecretAccessKey",
+
+      // DKIM and encryption
+      "dkimPrivateKey",
+      "dkimEncryptedPrivateKey",
+      "encryptedPrivateKey",
+      "encryptionKey",
+      "DomainSigningPrivateKey",
+      "DkimSigningAttributes.DomainSigningPrivateKey",
+
+      "*.privateKey",
+      "*.dkimPrivateKey",
+      "*.dkimEncryptedPrivateKey",
+      "*.encryptedPrivateKey",
+      "*.encryptionKey",
+      "*.DomainSigningPrivateKey",
+
+      // Environment credentials
+      "DOMAIN_KEY_ENCRYPTION_KEY",
+      "AWS_SECRET_ACCESS_KEY",
+      "AWS_SESSION_TOKEN",
+      "DATABASE_URL",
     ],
     censor: "[REDACTED]",
   },

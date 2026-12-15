@@ -1,8 +1,6 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
-import { authSchema as schema, pool as appPool } from "database";
+import { authSchema as schema, db, pool as appPool } from "database";
 import {
   APIError,
   createAuthMiddleware,
@@ -26,10 +24,6 @@ import {
 } from "./email/templates";
 
 const DAY = 24 * 60 * 60;
-
-const db = drizzle(new Pool({ connectionString: process.env.DATABASE_URL }), {
-  schema,
-});
 
 async function organizationSeatLimit(orgId: string) {
   const result = await appPool.query(

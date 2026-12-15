@@ -53,6 +53,22 @@ const envSchema = z
 
     SES_TENANT_ENABLED: z.stringbool().default(true),
 
+    SES_TRANSACTIONAL_CONFIGURATION_SET: z
+      .string()
+      .min(1)
+      .max(64)
+      .regex(/^[a-zA-Z0-9_-]+$/)
+      .default("agniport-transactional"),
+
+    SES_MARKETING_CONFIGURATION_SET: z
+      .string()
+      .min(1)
+      .max(64)
+      .regex(/^[a-zA-Z0-9_-]+$/)
+      .default("agniport-marketing"),
+
+    SES_REPUTATION_METRICS_ENABLED: z.stringbool().default(false),
+
     // CORS
     CORS_ORIGINS: z
       .string()
